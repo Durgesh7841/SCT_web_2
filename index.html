@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Stopwatch</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="app" aria-labelledby="app-title">
+        <h1 id="app-title" class="visually-hidden">Modern Stopwatch</h1>
+
+        <section class="stopwatch" aria-label="Stopwatch">
+            <div class="display" aria-live="polite" aria-atomic="true">
+                <span id="hours" class="time-part">00</span>
+                <span class="sep">:</span>
+                <span id="minutes" class="time-part">00</span>
+                <span class="sep">:</span>
+                <span id="seconds" class="time-part">00</span>
+                <span class="ms">.<span id="millis">000</span></span>
+            </div>
+
+            <div class="controls">
+                <button id="startPauseBtn" class="btn primary" aria-pressed="false" aria-label="Start or pause (Space)">
+                    Start
+                </button>
+                <button id="lapBtn" class="btn" disabled aria-label="Record lap (L)">Lap</button>
+                <button id="resetBtn" class="btn" disabled aria-label="Reset (R)">Reset</button>
+            </div>
+            <p class="hint">Space Start/Pause · L Lap · R Reset · C Clear</p>
+        </section>
+
+        <section class="laps" aria-label="Lap times">
+            <div class="laps-header">
+                <h2>Laps</h2>
+                <button id="clearLapsBtn" class="btn subtle" disabled aria-label="Clear laps (C)">Clear</button>
+            </div>
+            <div class="table-wrap">
+                <table class="laps-table" aria-describedby="lapsDesc">
+                    <caption id="lapsDesc" class="visually-hidden">Recorded lap times with deltas</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col" class="col-idx">#</th>
+                            <th scope="col" class="col-lap">Lap</th>
+                            <th scope="col" class="col-total">Total</th>
+                        </tr>
+                    </thead>
+                    <tbody id="lapsBody">
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+    
+</body>
+</html>
+
+

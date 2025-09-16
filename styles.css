@@ -1,0 +1,127 @@
+:root{
+  --bg:#0b0f17;
+  --card:#121826;
+  --muted:#94a3b8;
+  --text:#e2e8f0;
+  --accent:#7c3aed;
+  --accent-2:#22d3ee;
+  --success:#10b981;
+  --danger:#ef4444;
+  --shadow:0 10px 30px rgba(0,0,0,.35);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+  color:var(--text);
+  background:radial-gradient(1200px 600px at 10% -10%, rgba(124,58,237,.15), transparent 60%),
+             radial-gradient(1000px 500px at 120% 10%, rgba(34,211,238,.12), transparent 60%),
+             var(--bg);
+  display:grid;
+  place-items:center;
+  padding:24px;
+}
+
+.visually-hidden{position:absolute !important;height:1px;width:1px;overflow:hidden;clip:rect(1px,1px,1px,1px);white-space:nowrap}
+
+.app{
+  width:100%;
+  max-width:960px;
+  display:grid;
+  gap:24px;
+}
+
+.stopwatch{
+  background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+  backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.06);
+  border-radius:16px;
+  box-shadow:var(--shadow);
+  padding:24px;
+}
+
+.display{
+  font-variant-numeric:tabular-nums;
+  letter-spacing:.5px;
+  display:flex;
+  align-items:baseline;
+  justify-content:center;
+  gap:6px;
+  user-select:none;
+  font-weight:700;
+  background:
+    radial-gradient(120px 60px at 20% 40%, rgba(124,58,237,.25), transparent 60%),
+    radial-gradient(120px 60px at 80% 60%, rgba(34,211,238,.25), transparent 60%),
+    linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+  border:1px solid rgba(255,255,255,.06);
+  border-radius:16px;
+  padding:28px 24px;
+}
+
+.time-part{font-size:56px}
+.sep{font-size:56px;opacity:.6}
+.ms{font-size:22px;opacity:.9}
+
+.controls{
+  display:flex;
+  gap:12px;
+  justify-content:center;
+  margin-top:16px;
+  flex-wrap:wrap;
+}
+
+.btn{
+  appearance:none;
+  border:1px solid rgba(255,255,255,.08);
+  background:rgba(255,255,255,.03);
+  color:var(--text);
+  padding:12px 18px;
+  border-radius:12px;
+  cursor:pointer;
+  font-weight:600;
+  transition:transform .08s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn:hover:not(:disabled){transform:translateY(-1px);background:rgba(255,255,255,.06)}
+.btn:active:not(:disabled){transform:translateY(0)}
+.btn.primary{background:linear-gradient(90deg, var(--accent), var(--accent-2));border-color:transparent;box-shadow:0 6px 20px rgba(124,58,237,.35), 0 4px 14px rgba(34,211,238,.25)}
+.btn.subtle{background:transparent}
+
+.hint{color:var(--muted);text-align:center;margin:12px 0 0;font-size:12px}
+
+.laps{
+  background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+  backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.06);
+  border-radius:16px;
+  box-shadow:var(--shadow);
+  padding:16px 16px 8px;
+}
+.laps-header{display:flex;align-items:center;justify-content:space-between;margin:0 4px 8px}
+.laps-header h2{margin:0;font-size:18px;font-weight:700}
+
+.table-wrap{overflow:auto;max-height:40vh;border-radius:12px;border:1px solid rgba(255,255,255,.06)}
+.laps-table{width:100%;border-collapse:separate;border-spacing:0;min-width:440px;background:rgba(0,0,0,.15)}
+.laps-table thead th{position:sticky;top:0;background:rgba(0,0,0,.35);backdrop-filter:blur(6px);text-align:left;font-weight:600;padding:10px 12px;color:var(--muted)}
+.laps-table thead th.col-idx{width:56px}
+.laps-table thead th.col-lap{width:160px}
+.laps-table thead th.col-total{width:auto}
+.laps-table tbody td{padding:12px;border-top:1px solid rgba(255,255,255,.06)}
+.laps-table tbody td:nth-child(2),
+.laps-table tbody td:nth-child(3){text-align:right;font-variant-numeric:tabular-nums}
+.laps-table tbody tr:nth-child(odd){background:rgba(255,255,255,.02)}
+.laps-table tbody tr.fast td:nth-child(2){color:var(--success)}
+.laps-table tbody tr.slow td:nth-child(2){color:var(--danger)}
+
+/* cleaner buttons */
+.btn.primary{box-shadow:0 6px 20px rgba(124,58,237,.25), 0 4px 14px rgba(34,211,238,.18)}
+
+@media (max-width:600px){
+  .time-part{font-size:42px}
+  .sep{font-size:42px}
+  .ms{font-size:18px}
+}
+
+
